@@ -42,7 +42,7 @@ ln -s ~/dsh-plugins-work/dsh-compaction-attempt-guard \
         budget: 1
 ```
 
-重启 DSH 生效。日志里出现 `[dsh-compaction-attempt-guard] mounted` 就说明挂上了。
+重启 DSH 生效。启动日志或控制台里出现 `[dsh-compaction-attempt-guard] mounted` 就说明挂上了；输入 `/compaction-guard` 能看到状态也算。
 
 ## 配置
 
