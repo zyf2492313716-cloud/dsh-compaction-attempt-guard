@@ -1,0 +1,47 @@
+{
+  "name": "@dsh-local/dsh-compaction-attempt-guard",
+  "version": "0.1.0",
+  "description": "DSH 压缩重试守卫：同一会话同一路由的摘要请求确定性失败后本地短路，避免每个 step 重复超窗",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "compaction-attempt-guard.cordis.yml"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zyf2492313716-cloud/dsh-compaction-attempt-guard.git"
+  },
+  "engines": {
+    "node": "^22.19 || >=24",
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "compaction",
+    "context-window",
+    "reliability",
+    "guard"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "compaction-attempt-guard.cordis.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.5",
+      "profiles": [
+        "web"
+      ],
+      "dshReleases": {
+        "0.2.2-rc.5": "compatible"
+      }
+    }
+  },
+  "license": "MIT"
+}

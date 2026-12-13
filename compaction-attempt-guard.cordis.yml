@@ -1,0 +1,4 @@
+# dsh-compaction-attempt-guard cordis patch
+- insert:
+    - id: compaction-attempt-guard
+      name: '@dsh-local/dsh-compaction-attempt-guard'

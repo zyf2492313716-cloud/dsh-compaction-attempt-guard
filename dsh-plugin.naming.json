@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "policy": "dsh-plugin-naming/v1",
+  "plugin": {
+    "namespace": "zyf2492313716-cloud",
+    "name": "dsh-compaction-attempt-guard",
+    "coordinate": "zyf2492313716-cloud/dsh-compaction-attempt-guard",
+    "packageName": "@dsh-local/dsh-compaction-attempt-guard"
+  },
+  "names": {
+    "pluginNames": [
+      "dsh-compaction-attempt-guard"
+    ],
+    "loaderIds": [
+      "compaction-attempt-guard"
+    ],
+    "services": [],
+    "tools": [],
+    "commands": [
+      "compaction-guard"
+    ],
+    "skills": [],
+    "skillProviders": [],
+    "events": [],
+    "settingsNamespaces": [],
+    "routes": []
+  }
+}
