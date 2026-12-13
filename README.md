@@ -104,6 +104,21 @@ other route: error CONTEXT_WINDOW_EXCEEDED
 
 第一次真实到达适配器，第二次同路由被本地拦下，换路由重新放行。这和账本语义一致，也证明 `llm/stream` 的注册在真实运行时生效。
 
+## 端到端验证
+
+用一个临时 headless profile 跑了真实进程内的会话。本地假 OpenAI 服务把窗口设成 2000，压缩请求固定返回 400 `context_length_exceeded`，任务连续触发 3 轮 bash 工具调用，所以有 3 个可压缩的 step。
+
+同一任务跑两次，只切换守卫开关：
+
+```text
+guard off: normal=5 compaction=3 toolRounds=3
+guard on:  normal=5 compaction=1 toolRounds=3
+```
+
+关闭时每个 step 的 pre-step 都发一次真实压缩请求，3 次全部撞 400。开启时只有第一次真实到达模型，后两次在本地返回 `COMPACTION_ATTEMPT_GUARD_EXHAUSTED`。两次任务的普通请求数都是 5、工具轮次都是 3，任务都正常结束，说明拦截没有改变正常步骤。
+
+复现用的假服务在 `tools/fake-llm.mjs`，关键配置是窗口 2000、`defaultMaxTokens` 256、`headroomTokens` 128、`thresholdRatio` 0.5、`compactionRetries` 0。
+
 ## 它不解决什么
 
 `agent/pre-step` 的 catch 仍然会在每个 step 打一条 `step compaction failed` warn。插件拦得住请求，拦不住那条日志，要根治得上游把 pre-step 的失败状态跨 step 记住，或者把日志降到 debug。
